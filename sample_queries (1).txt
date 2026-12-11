@@ -1,0 +1,14 @@
+Load: ?- [family_tree].
+?- child(X, robert).                   X = emma ; X = noah.
+?- setof(X, sibling(X, emma), S).     S = [noah].
+?- grandparent(arthur, emma).        true.
+?- cousin(emma, olivia).             true.
+?- cousin(noah, mia).                false.
+?- setof(X, cousin(X, emma), S).      S = [liam, olivia].
+?- descendant(ava, arthur).          true.
+?- setof(X, descendant(X, arthur), S).
+   S = [ava, emma, liam, linda, mia, noah, olivia, robert].
+?- sibling(emma, emma).              false.
+?- ancestor(helen, mia).             true.
+
+Note: The values above are logically expected outputs, not captured SWI-Prolog execution. Plain sibling/cousin queries can return duplicate proofs when two parents are shared; setof/3 deduplicates and sorts.
